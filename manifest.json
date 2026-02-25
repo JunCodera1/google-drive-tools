@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Google Drive Clipboard",
+  "version": "2.0.0",
+  "description": "Automatically copy file name, share link, or both to clipboard when clicking files in Google Drive.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "clipboardWrite"
+  ],
+  "action": {
+    "default_title": "Toggle Drive Clipboard Panel"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://drive.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
